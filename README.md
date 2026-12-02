@@ -160,4 +160,4 @@ headline numbers.
 
 ## License
 
-MIT — see `LICENSE`.
+MIT — see [LICENSE](LICENSE).
