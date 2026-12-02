@@ -1,0 +1,132 @@
+# The Cowboys Misery Engine
+
+Quantify the misery of being a Dallas Cowboys fan. A data-driven web app that
+scores every Dallas Cowboys loss since 2000 by the moment of collapse — peak
+in-game win probability multiplied by what was at stake — using real data,
+real numbers, and a published methodology. Every number is verifiable.
+
+**Live app:** https://muiz270899.github.io/cowboys-misery-engine/
+**App file:** `index.html` — a single self-contained HTML file (HTML + CSS +
+Chart.js, data inlined). Open it in a browser and it runs. No server, no build
+step, no tracking.
+
+## The numbers (Dallas Cowboys, 2000–2025)
+
+| Metric | Value | Rank |
+|---|---|---|
+| Games | 435 (228–206–1) | — |
+| Total misery units | 18,284 | 18 / 32 |
+| Losses after ≥90% win prob. | 14 | 8 / 32 |
+| Playoff wins | 4 | 25 / 32 |
+| Conference title games | 0 | 29 / 32 |
+| Championship drought | 30 seasons | 18 / 32 |
+| 12+ win seasons, zero playoff wins | 4 | 1 / 32 |
+| National TV windows | 165 | 1 / 32 |
+| Composite Misery Index | −0.28 | 22 / 32 |
+
+## Methodology
+
+Win probability is the closest thing we have to a live readout of a fan's
+nervous system. So for every loss we take the highest win probability Dallas
+actually reached — the moment of maximum joy — and charge for what was at
+stake when it was taken away.
+
+```
+CI = peak_win_probability × stakes        MU = CI × 100   (misery units)
+stakes = round × division × window × holiday × calendar
+```
+
+- Round: regular 1.0, wild card 1.6, divisional 2.2, conference 3.2, Super Bowl 4.5
+- Division game ×1.35
+- National window ×1.20
+- Thanksgiving ×1.50
+- Weeks 15–18 ×1.25
+
+Example: reaching 88% win probability in a divisional game on Thanksgiving —
+0.88 × 2.2 × 1.35 × 1.2 × 1.5 ≈ 4.7 — 470 units, 4.7× an ordinary loss.
+
+Regular-season losses are weighted 1.0×, playoff losses are weighted 5.0×.
+
+Four supporting indices: **False Hope Debt** (closing-line implied wins −
+actual wins), **Late-Game Liquidation** (losses after reaching 90%+), the
+**January Void** (conference title games), and the **Curse of Competence**
+(12+ win seasons with zero playoff wins).
+
+### Win probability model
+
+nflfastR's published win probability doesn't extend back to 2000, so the build
+fits its own four-parameter logistic curve to ~300k nflfastR plays from
+2023–2025 and applies that curve to every play since 2000. A 2000 game and a
+2026 game are scored on the same curve.
+
+```
+wp = 1 / (1 + exp(-(margin · a / (1 + secs/b)^c + possession · d)))
+```
+
+The fitted parameters (a, b, c, d) are stored in `build/sample-output.json`
+under `wp_params`.
+
+### Composite Misery Index (all 32 teams)
+
+```
+CMI = 0.32 · z(pain) + 0.20 · z(false hope debt) + 0.20 · z(playoff exits)
+    + 0.12 · z(title drought) + 0.16 · z(losses)
+```
+
+where z is the population z-score for each component. The components are:
+pain — the total misery units (the sum of all losses, weighted by the stakes
+multipliers); false hope debt — 100 × (expected wins − actual wins); playoff
+exits — the count of playoff losses where the team won its division or
+finished with a record of 12–4 or better; title drought — the number of
+seasons since the team's last championship; losses — the total number of
+losses.
+
+Expected wins are derived from the closing lines of each game, using the
+moneyline odds to estimate the implied probability of winning. The odds are
+converted to implied win probabilities using the standard formula for American
+odds (e.g., a -110 favorite implies a 52.4% chance of winning).
+
+Games are counted from 2000 to 2025, including regular-season and playoff
+games. The 2026 season is included in the data but is not used for the
+headline numbers.
+
+## Build steps
+
+1. Download the game logs (`games.csv`) and play-by-play parquet files
+   (`play_by_play_2000.parquet` … `play_by_play_2025.parquet`) from
+   nflverse-data.
+2. Rebuild the win-probability model: `build/compute.py` fits a
+   four-parameter logistic curve to the 2023–2025 play-by-play data (about
+   300,000 plays) and applies it to every play since 2000.
+3. Compute the ledger: for every team-season, for every loss, take the peak
+   win probability (WP) in that game and multiply by the stakes multipliers.
+4. Compute the Composite Misery Index (CMI) for all 32 teams, using the same
+   components: pain, false hope debt, playoff exits, title drought, and losses.
+5. Assemble the app: `build/inject.py` inlines the computed data into
+   `index.html`.
+
+## Data sources
+
+- nflverse data — https://github.com/nflverse/nfldata
+- nflverse-data releases — https://github.com/nflverse/nflverse-data/releases/tag/pbp
+- games.csv — https://github.com/nflverse/nflverse-data/releases/download/pbp/games.csv
+- nflfastR — https://www.nflfastr.com/
+- https://en.wikipedia.org/wiki/List_of_NFL_franchise_post-season_droughts
+- https://en.wikipedia.org/wiki/List_of_NBA_franchise_post-season_droughts
+- https://en.wikipedia.org/wiki/List_of_NHL_franchise_post-season_droughts
+- https://en.wikipedia.org/wiki/List_of_Major_League_Baseball_franchise_post-season_droughts
+- https://en.wikipedia.org/wiki/Dallas_Cowboys
+- https://en.wikipedia.org/wiki/List_of_Dallas_Cowboys_seasons
+- https://www.pro-football-reference.com/years/2007/preseason_odds.htm
+- https://www.pro-football-reference.com/years/2016/preseason_odds.htm
+
+## Deploy (GitHub Pages)
+
+1. Create the repo `cowboys-misery-engine` and push this folder to `main`.
+2. Repo → Settings → Pages → Source: Deploy from a branch → main / / (root) → Save.
+3. Live at https://muiz270899.github.io/cowboys-misery-engine/ in about a minute.
+   (Or drag the folder onto Netlify Drop for an instant URL.)
+
+## License
+
+MIT — see `LICENSE`.
