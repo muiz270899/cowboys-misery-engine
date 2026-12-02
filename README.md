@@ -130,3 +130,8 @@ headline numbers.
 ## License
 
 MIT — see `LICENSE`.
+
+
+## A note on these build scripts
+
+The app in this repository is the original build. The scripts under `build/` were reconstructed afterwards from the methodology documented in this README, and they reproduce the app's published figures almost exactly: every league rank, the worst-loss table, and the season ledger match, with the Dallas total landing within 0.2 percent (the small remainder sits in the 2000 season, whose play-by-play in the current nflverse release is a later reconstruction). Every methodological choice the reconstruction had to make is documented at the top of `build/compute.py`.
