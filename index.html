@@ -595,7 +595,7 @@ const strip = [
 const rs = document.querySelector('#rankStrip tbody');
 strip.forEach(([label,key,unit])=>{
   const sorted = teams.slice().sort((a,b)=>b[key]-a[key]);
-  const rank = sorted.findIndex(t=>t.k==='DAL')+1;
+  const rank = 1 + teams.filter(t=>t[key] > dal[key]).length;
   const leader = sorted[0];
   const val = key==='title_drought'? dal[key] : (key==='pain'? fmt(dal[key]) : dal[key]);
   const lv = key==='pain'? fmt(leader[key]) : (key==='title_drought'? leader[key] : leader[key]);
