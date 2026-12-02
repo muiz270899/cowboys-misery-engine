@@ -579,7 +579,7 @@ document.getElementById('g-pb').title = 'misery units per national window';
 document.getElementById('g-bw').textContent = fmt1(dal.national/dal.playoff_wins);
 document.getElementById('g-90').textContent = dal.lost_after_90;
 const blownSorted = D.blown_leaderboard.slice().sort((a,b)=>b[1]-a[1]);
-document.getElementById('g-90-sub').textContent = `${blownSorted.findIndex(x=>x[0]==='DAL')+1}th-most of 32 — above average, not historic.`;
+document.getElementById('g-90-sub').textContent = `${1 + blownSorted.filter(x=>x[1] > dal.lost_after_90).length}th-most of 32 — above average, not historic.`;
 const gt = document.querySelector('#ghostTable tbody');
 D.ghosts.forEach(g=>{
   gt.insertAdjacentHTML('beforeend',`<tr><td class="num">${g.season} · W${g.week}</td><td>${g.opp}</td>
