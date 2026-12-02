@@ -10,6 +10,37 @@ real numbers, and a published methodology. Every number is verifiable.
 Chart.js, data inlined). Open it in a browser and it runs. No server, no build
 step, no tracking.
 
+![The Cowboys Misery Engine — opening view](docs/screenshots/hero.png)
+
+## Screenshots
+
+**Every wound, ranked and dated** — the 18 most painful losses since 2000,
+scored by peak win probability and stakes.
+
+![The eighteen worst losses](docs/screenshots/losses.png)
+
+**Suffering by season** — misery units per season against wins and expected
+wins, the decade totals, and the curse of competence.
+
+![Suffering by season](docs/screenshots/timeline.png)
+
+**The shape of the pain** — how close Dallas comes before losing: win-probability
+exposure, the winnable games, and the ghost games.
+
+![The shape of the pain](docs/screenshots/shapes.png)
+
+**Vs. the league** — where Dallas actually ranks, and the full 32-team ledger
+with the Composite Misery Index.
+
+![Vs. the league](docs/screenshots/league.png)
+
+**Method & sources** — the twelve most expensive single losses in the NFL for
+scale, and the reproducibility statement.
+
+![Method and sources](docs/screenshots/sources.png)
+
+Full page in one image: [docs/screenshots/full-page.png](docs/screenshots/full-page.png)
+
 ## The numbers (Dallas Cowboys, 2000–2025)
 
 | Metric | Value | Rank |
