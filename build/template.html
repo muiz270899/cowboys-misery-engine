@@ -202,7 +202,7 @@ section[id]{scroll-margin-top:72px}
 <section id="method"><div class="wrap">
   <div class="snum">01 — The ledger</div>
   <h2>How do you put a number on a Sunday?</h2>
-  <p class="lede">A loss is not a loss. Losing 41–16 in October is an inconvenience; losing a divisional playoff game you led with 5 minutes left is a small bereavement. So instead of counting losses, this app scores <strong>the moment of collapse</strong>. For every game, nflverse play-by-play gives us the live win probability; for every loss we take the <em>highest win probability the team actually reached</em> and multiply it by what was at stake.</p>
+  <p class="lede">A loss is not a loss. Losing 42–10 in October is an inconvenience; losing a divisional playoff game you led with 5 minutes left is a small bereavement. So instead of counting losses, this app scores <strong>the moment of collapse</strong>. For every game, nflverse play-by-play gives us the live win probability; for every loss we take the <em>highest win probability the team actually reached</em> and multiply it by what was at stake.</p>
 
   <div class="two" style="margin-top:34px">
     <div>
@@ -337,11 +337,11 @@ section[id]{scroll-margin-top:72px}
 <section id="crosssport"><div class="wrap">
   <div class="snum">07 — Cross-sport</div>
   <h2>30 seasons without a title is not even the worst wait in sports</h2>
-  <p class="lede">Put the Cowboys' 30-season championship drought beside the rest of North American sport and something clarifying happens: <strong>Dallas is only tied for 16th-longest in the NFL alone</strong>, and there are fanbases in other leagues who have been waiting more than twice as long. The Maple Leafs have waited 58 seasons. Sacramento Kings fans have waited 74. The Cowboys' speciality is not the length of the wait — it is the volume of company you keep while waiting.</p>
+  <p class="lede">Put the Cowboys' 30-season championship drought beside the rest of North American sport and something clarifying happens: <strong>Dallas is only tied for 16th-longest in the NFL alone</strong>, and there are fanbases in other leagues who have been waiting more than twice as long. The Maple Leafs have waited 59 seasons. Sacramento Kings fans have waited 75. The Cowboys' speciality is not the length of the wait — it is the volume of company you keep while waiting.</p>
 
   <div class="figwrap">
     <div class="chart h520"><canvas id="chartDrought"></canvas></div>
-    <div class="cap">Active championship droughts in seasons, by sport, counted through each league's last completed season (2025). Sources: Wikipedia franchise post-season drought lists for the NFL, NBA, NHL and MLB.</div>
+    <div class="cap">Active championship droughts in seasons, by sport, counted through each league's last completed season. Sources: Wikipedia franchise post-season drought lists for the NFL, NBA, NHL and MLB.</div>
   </div>
 
   <div class="two" style="margin-top:34px">
@@ -349,9 +349,9 @@ section[id]{scroll-margin-top:72px}
       <h3>Same wait, different soundtrack</h3>
       <ul class="clean">
         <li><span class="mk">NFL</span><b>Cowboys — 30 seasons.</b> Four playoff wins since 2000. Zero conference championship games. One owner. 165 national windows.</li>
-        <li><span class="mk">NHL</span><b>Maple Leafs — 58 seasons.</b> No Stanley Cup since 1967, but a fanbase that at least knows the pain is generational and has stopped pretending otherwise.</li>
-        <li><span class="mk">NBA</span><b>Kings — 74 seasons.</b> One championship, in 1951, as the Rochester Royals. Relocated three times since.</li>
-        <li><span class="mk">MLB</span><b>Guardians — 77 seasons.</b> The longest active drought in North American sport; two World Series appearances that ended in extra-inning Game 7 losses (1997, 2016).</li>
+        <li><span class="mk">NHL</span><b>Maple Leafs — 59 seasons.</b> No Stanley Cup since 1967, but a fanbase that at least knows the pain is generational and has stopped pretending otherwise.</li>
+        <li><span class="mk">NBA</span><b>Kings — 75 seasons.</b> One championship, in 1951, as the Rochester Royals. Relocated three times since.</li>
+        <li><span class="mk">MLB</span><b>Guardians — 78 seasons.</b> The longest active drought in North American sport; two World Series appearances that ended in extra-inning Game 7 losses (1997, 2016).</li>
       </ul>
     </div>
     <div>
@@ -660,10 +660,10 @@ cmi.forEach((t,i)=>{
 
 /* ---------- cross-sport drought ---------- */
 const DR = [
-  ['Guardians','MLB',77],['Kings','NBA',74],['Hawks','NBA',67],['Cardinals','NFL',78],['Lions','NFL',68],
-  ['Maple Leafs','NHL',58],['Browns','NFL',61],['Suns','NBA',58],['Padres','MLB',57],["Jets (NFL)",'NFL',57],
-  ['Clippers','NBA',56],['Sabres','NHL',55],['Canucks','NHL',55],['Vikings','NFL',56],
-  ['Flyers','NHL',50],['Mariners','MLB',49],['Blazers','NBA',48],['Wizards','NBA',47],['Pirates','MLB',46],
+  ['Guardians','MLB',78],['Kings','NBA',75],['Hawks','NBA',68],['Cardinals','NFL',78],['Lions','NFL',68],
+  ['Maple Leafs','NHL',59],['Browns','NFL',61],['Suns','NBA',58],['Padres','MLB',58],["Jets (NFL)",'NFL',57],
+  ['Clippers','NBA',56],['Sabres','NHL',56],['Canucks','NHL',56],['Vikings','NFL',56],
+  ['Flyers','NHL',51],['Mariners','MLB',50],['Blazers','NBA',49],['Wizards','NBA',48],['Pirates','MLB',47],
   ['Cowboys','NFL',30]
 ].sort((a,b)=>b[2]-a[2]);
 new Chart(document.getElementById('chartDrought'), {
