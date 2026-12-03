@@ -7,6 +7,8 @@
 <meta name="description" content="A data-driven index of Dallas Cowboys fan suffering, 2000–2025, built on nflverse play-by-play win probability. Every loss scored by stakes, timing, rivalry and how close it was to joy.">
 <meta property="og:title" content="The Cowboys Misery Engine">
 <meta property="og:description" content="26 seasons. 435 games. 18,284 units of quantified pain. It's not the losing — it's losing like that.">
+<meta property="og:image" content="https://muiz270899.github.io/cowboys-misery-engine/docs/screenshots/hero.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏈</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -365,9 +367,9 @@ section[id]{scroll-margin-top:72px}
   <h2>So: how rough, exactly?</h2>
 
   <div class="verdict">
-    <div class="n" id="v-mu">—</div>
+    <div class="n" id="v-mu">18,284</div>
     <div class="l">Misery units issued to Cowboys fans, 2000–2025</div>
-    <p>That is <b id="v-share">—</b> of all the pain issued in the NFL over the same period — from a franchise that ranks <b>18th of 32</b> in raw suffering and <b>22nd of 32</b> on the composite index. The Cowboys are not a tragedy. They are a <em>subscription</em>: a modest, recurring, extremely well-lit disappointment, delivered in prime time, 165 times, with a Thanksgiving special.</p>
+    <p>That is <b id="v-share">3.1%</b> of all the pain issued in the NFL over the same period — from a franchise that ranks <b>18th of 32</b> in raw suffering and <b>22nd of 32</b> on the composite index. The Cowboys are not a tragedy. They are a <em>subscription</em>: a modest, recurring, extremely well-lit disappointment, delivered in prime time, 165 times, with a Thanksgiving special.</p>
   </div>
 
   <div class="two">
@@ -378,7 +380,7 @@ section[id]{scroll-margin-top:72px}
         <li><span class="mk">02</span><b>The stakes multiplier is doing the work.</b> Dallas loses a larger share of its games in front of a national audience than any other team, and those losses are weighted 1.2–4.5×. The same 206 losses, played in the 1pm window in a small market, would score roughly a third less.</li>
         <li><span class="mk">03</span><b>Thanksgiving.</b> 26 games on the fourth Thursday, a 14–12 record, and a habit of doing it in front of family.</li>
         <li><span class="mk">04</span><b>The division.</b> 158 NFC East games since 2000, 66 of them lost, most of them in a window where losing is a group activity.</li>
-        <li><span class="mk">05</span><b>The 2007 and 2016 seasons.</b> Two 13-3 teams that won a combined zero playoff games — together they carry <span id="v-two">—</span> of the entire 26-year ledger.</li>
+        <li><span class="mk">05</span><b>The 2007 and 2016 seasons.</b> Two 13-3 teams that won a combined zero playoff games — together they carry <span id="v-two">6.5%</span> of the entire 26-year ledger.</li>
       </ul>
     </div>
     <div>
@@ -449,6 +451,12 @@ const CSS = getComputedStyle(document.documentElement);
 const C = v => CSS.getPropertyValue(v).trim();
 const PAIN = C('--pain'), PAIN2 = C('--pain2'), PAPER = C('--paper'), MUTE = C('--mute'),
       BLUE = C('--blue-l'), GOLD = C('--gold'), LINE = 'rgba(255,255,255,.07)';
+/* If the Chart.js CDN ever fails to load, stub Chart so every table and
+   statistic below still renders; only the charts themselves are lost. */
+if (typeof Chart === 'undefined') {
+  window.Chart = function(){ return {}; };
+  Chart.defaults = { font: {} };
+}
 Chart.defaults.font.family = "'Inter',sans-serif";
 Chart.defaults.font.size = 11;
 Chart.defaults.color = '#8d939c';
@@ -528,7 +536,7 @@ D.dal_worst.forEach(d=>{
   wt.insertAdjacentHTML('beforeend', `<tr><td class="num">${d.rank}</td>
     <td class="num">${d.season} · ${d.type==='REG'?'W'+d.week:d.type}</td>
     <td>${d.home?'vs':'at'} ${d.oname}</td><td class="num">${d.pf}–${d.pa}</td>
-    <td class="num">${(d.peak*100).toFixed(1)}%</td><td class="num">${d.lead>0?'+'+d.lead:'—'}</td>
+    <td class="num">${(d.peak*100).toFixed(1)}%</td><td class="num">+${d.lead}</td>
     <td class="num">${d.stakes.toFixed(2)}×</td>
     <td class="num bar-cell"><i style="width:${(d.pain/mx*72).toFixed(0)}%"></i><span style="color:var(--pain2)">${d.pain}</span></td>
     <td>${tags}</td><td class="num" style="color:var(--mute)">${d.date}</td></tr>`);
