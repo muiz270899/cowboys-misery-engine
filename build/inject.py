@@ -27,6 +27,15 @@ static. After writing, inject.py verifies the injected blob against
 sample-output.json and warns if the static prose figure disagrees with
 the computed Dallas total (i.e. the prose would need a manual edit).
 
+Provenance note (2026-12-03): build/sample-output.json now holds the
+shipped dataset itself, extracted verbatim from the published page's
+data blob, so template + sample-output reproduce the shipped index.html
+byte for byte. compute.py remains a reconstruction of the methodology
+from the published description; its independent re-fit of the
+win-probability curve lands about 0.2% off the shipped totals (Dallas
+18,249 vs 18,284), because the original build's exact fitting sample is
+not available. The shipped dataset is canonical.
+
 Usage:
     python3 inject.py [--data sample-output.json] [--template template.html]
                       [--output index.html]
@@ -72,7 +81,7 @@ def main():
         print(f"ERROR: template must contain exactly one {PLACEHOLDER}")
         return 1
 
-    html = template.replace(PLACEHOLDER, json.dumps(data))
+    html = template.replace(PLACEHOLDER, json.dumps(data, separators=(",", ":")))
     with open(args.output, "w") as f:
         f.write(html)
     print(f"wrote {args.output} ({len(html)} chars)")
