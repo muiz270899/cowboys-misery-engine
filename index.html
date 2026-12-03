@@ -151,6 +151,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   table{min-width:640px}
   #worstTable td:nth-child(4),#leagueTable td:nth-child(4),#curseTable td:nth-child(2){white-space:nowrap;padding-right:0}
 #worstTable th:nth-child(2),#worstTable td:nth-child(2){text-align:left}
+.two>div{min-width:0}
+#worstTable td:nth-child(3){text-align:left}
 #worstTable th,#worstTable td{white-space:nowrap}
 #worstTable td:nth-child(9){white-space:normal;min-width:170px}
 #worstTable th:nth-child(4),#worstTable td:nth-child(4){min-width:78px}
@@ -158,9 +160,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 #leagueTable th:nth-child(4),#leagueTable td:nth-child(4),#curseTable th:nth-child(2),#curseTable td:nth-child(2){min-width:78px}
   #worstTable th:nth-child(4),#leagueTable th:nth-child(4),#curseTable th:nth-child(2){padding-right:0}
 }
+section[id]{scroll-margin-top:72px}
+#worstTable th:nth-child(2),#worstTable td:nth-child(2){text-align:left}
+#worstTable td{font-variant-numeric:tabular-nums}
+.scroll{max-width:100%}
+.tag{display:inline-block;margin:1px 0 1px 5px}
+@media(max-width:600px){#worstTable th:nth-child(6),#worstTable td:nth-child(6){display:none}.h520{height:360px}.h420{height:300px}.h340{height:260px}.h280{height:230px}}
 #worstTable th:nth-child(4),#worstTable td:nth-child(4),#ghostTable th:nth-child(3),#ghostTable td:nth-child(3),#tgTable th:nth-child(3),#tgTable td:nth-child(3),#leagueTable th:nth-child(4),#leagueTable td:nth-child(4),#curseTable th:nth-child(2),#curseTable td:nth-child(2){white-space:nowrap;min-width:78px}
 #worstTable th:nth-child(5),#worstTable td:nth-child(5),#worstTable th:nth-child(8),#worstTable td:nth-child(8),#worstTable th:nth-child(10),#worstTable td:nth-child(10){white-space:nowrap}
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 <nav><div class="wrap">
@@ -680,6 +689,7 @@ new Chart(document.getElementById('chartLeagueWorst'), {
 /* ---------- reveal ---------- */
 const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal:not(.in)').forEach(e=>e.classList.add('in')),1600);
 </script>
 
 </body>
