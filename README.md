@@ -76,7 +76,10 @@ stakes = round × division × window × holiday × calendar
 Example: reaching 88% win probability in a divisional game on Thanksgiving —
 0.88 × 2.2 × 1.35 × 1.2 × 1.5 ≈ 4.7 — 470 units, 4.7× an ordinary loss.
 
-Regular-season losses are weighted 1.0×, playoff losses are weighted 5.0×.
+There is no separate playoff weighting: a playoff loss scores through its
+round multiplier above (1.6 for the wild card round up to 4.5 for the Super
+Bowl), combined with the same situational multipliers as a regular-season
+loss.
 
 Four supporting indices: **False Hope Debt** (closing-line implied wins −
 actual wins), **Late-Game Liquidation** (losses after reaching 90%+), the
