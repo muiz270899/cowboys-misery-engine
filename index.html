@@ -213,13 +213,13 @@ section[id]{scroll-margin-top:72px}
       </div>
       <p class="note">Round: regular season 1.0 · wild card 1.6 · divisional 2.2 · conference 3.2 · Super Bowl 4.5.<br>
       Division game ×1.35 · national window ×1.20 · Thanksgiving ×1.50 · weeks 15–18 ×1.25.<br>
-      A game where Dallas reached 88% win probability and lost in the divisional round on Thanksgiving weekend scores <b style="color:var(--pain2)">0.88 × 2.2 × 1.35 × 1.2 × 1.5 ≈ 4.7</b> — 470 units, 4.7× an ordinary loss.</p>
+      A game where Dallas reached 88% win probability and lost at home in the divisional round — to a division rival, in a national window, in the season's closing weeks — scores <b style="color:var(--pain2)">0.88 × 2.2 × 1.35 × 1.2 × 1.25 ≈ 3.9</b> — 392 units, 3.9× an ordinary loss.</p>
       <p class="note">Three more indices ride on top of that: <b style="color:var(--paper)">False Hope Debt</b> (closing-line implied wins minus actual wins), <b style="color:var(--paper)">Late-Game Liquidation</b> (losses suffered after reaching 90%+ win probability) and the <b style="color:var(--paper)">January Void</b> (conference championship game appearances since 2000).</p>
     </div>
     <div>
       <div class="figwrap" style="margin-top:0">
         <div class="chart h280"><canvas id="chartAnatomy"></canvas></div>
-        <div class="cap">Anatomy of the Cowboys' single most expensive loss. Bars show each multiplier stacked into the final score.</div>
+        <div class="cap">Anatomy of the Cowboys' single most expensive loss. First bar: the peak win probability. Middle bars: the stakes multipliers, drawn ×20 so they register. Last bar: the final score, in misery units.</div>
       </div>
       <div id="anatomyLabel" class="note" style="margin-top:-4px"></div>
     </div>
@@ -335,11 +335,11 @@ section[id]{scroll-margin-top:72px}
 <section id="crosssport"><div class="wrap">
   <div class="snum">07 — Cross-sport</div>
   <h2>30 seasons without a title is not even the worst wait in sports</h2>
-  <p class="lede">Put the Cowboys' 30-season championship drought beside the rest of North American sport and something clarifying happens: <strong>Dallas is only tied for 16th-longest in the NFL alone</strong>, and there are fanbases in other leagues who have been waiting more than twice as long. The Maple Leafs have waited 59 seasons. Sacramento Kings fans have waited 75. The Cowboys' speciality is not the length of the wait — it is the volume of company you keep while waiting.</p>
+  <p class="lede">Put the Cowboys' 30-season championship drought beside the rest of North American sport and something clarifying happens: <strong>Dallas is only tied for 16th-longest in the NFL alone</strong>, and there are fanbases in other leagues who have been waiting more than twice as long. The Maple Leafs have waited 58 seasons. Sacramento Kings fans have waited 74. The Cowboys' speciality is not the length of the wait — it is the volume of company you keep while waiting.</p>
 
   <div class="figwrap">
     <div class="chart h520"><canvas id="chartDrought"></canvas></div>
-    <div class="cap">Active championship droughts in seasons, by sport, as of the 2026 season. Sources: Wikipedia franchise post-season drought lists for the NFL, NBA, NHL and MLB.</div>
+    <div class="cap">Active championship droughts in seasons, by sport, counted through each league's last completed season (2025). Sources: Wikipedia franchise post-season drought lists for the NFL, NBA, NHL and MLB.</div>
   </div>
 
   <div class="two" style="margin-top:34px">
@@ -347,9 +347,9 @@ section[id]{scroll-margin-top:72px}
       <h3>Same wait, different soundtrack</h3>
       <ul class="clean">
         <li><span class="mk">NFL</span><b>Cowboys — 30 seasons.</b> Four playoff wins since 2000. Zero conference championship games. One owner. 165 national windows.</li>
-        <li><span class="mk">NHL</span><b>Maple Leafs — 59 seasons.</b> No Stanley Cup since 1967, but a fanbase that at least knows the pain is generational and has stopped pretending otherwise.</li>
-        <li><span class="mk">NBA</span><b>Kings — 75 seasons.</b> One championship, in 1951, as the Rochester Royals. Relocated three times since.</li>
-        <li><span class="mk">MLB</span><b>Guardians — 78 seasons.</b> The longest active drought in North American sport; two World Series appearances that ended in extra-inning Game 7 losses (1997, 2016).</li>
+        <li><span class="mk">NHL</span><b>Maple Leafs — 58 seasons.</b> No Stanley Cup since 1967, but a fanbase that at least knows the pain is generational and has stopped pretending otherwise.</li>
+        <li><span class="mk">NBA</span><b>Kings — 74 seasons.</b> One championship, in 1951, as the Rochester Royals. Relocated three times since.</li>
+        <li><span class="mk">MLB</span><b>Guardians — 77 seasons.</b> The longest active drought in North American sport; two World Series appearances that ended in extra-inning Game 7 losses (1997, 2016).</li>
       </ul>
     </div>
     <div>
@@ -548,7 +548,7 @@ new Chart(document.getElementById('chartTG'), {
     plugins:{legend:{labels:{boxWidth:8,boxHeight:8}}, tooltip:{callbacks:{label:c=>{
       const g=c.raw.o; return ` ${g.season} ${g.win?'W':'L'} ${g.pf}–${g.pa} vs ${g.oname} · peak WP ${(g.peak*100).toFixed(0)}%`;}}}},
     scales:{x:{grid:{color:LINE}, ticks:{color:MUTE, callback:v=>"'"+String(v).slice(2)}, title:{display:true,text:'season',color:'#656c75',font:{size:10}}},
-      y:{grid:{color:LINE}, ticks:{color:MUTE, callback:v=>v+'%'}, min:45, max:100, title:{display:true,text:'peak win probability reached',color:'#656c75',font:{size:10}}}}},
+      y:{grid:{color:LINE}, ticks:{color:MUTE, callback:v=>v+'%'}, min:35, max:100, title:{display:true,text:'peak win probability reached',color:'#656c75',font:{size:10}}}}},
   plugins:[{id:'line90', afterDraw(c){const y=c.scales.y.getPixelForValue(90), x=c.chartArea;
     c.ctx.save(); c.ctx.strokeStyle='rgba(216,181,106,.5)'; c.ctx.setLineDash([4,4]);
     c.ctx.beginPath(); c.ctx.moveTo(x.left,y); c.ctx.lineTo(x.right,y); c.ctx.stroke(); c.ctx.restore();}}]
@@ -652,10 +652,10 @@ cmi.forEach((t,i)=>{
 
 /* ---------- cross-sport drought ---------- */
 const DR = [
-  ['Guardians','MLB',78],['Kings','NBA',75],['Hawks','NBA',68],['Cardinals','NFL',78],['Lions','NFL',68],
-  ['Maple Leafs','NHL',59],['Browns','NFL',61],['Suns','NBA',58],['Padres','MLB',58],["Jets (NFL)",'NFL',57],
+  ['Guardians','MLB',77],['Kings','NBA',74],['Hawks','NBA',67],['Cardinals','NFL',78],['Lions','NFL',68],
+  ['Maple Leafs','NHL',58],['Browns','NFL',61],['Suns','NBA',58],['Padres','MLB',57],["Jets (NFL)",'NFL',57],
   ['Clippers','NBA',56],['Sabres','NHL',55],['Canucks','NHL',55],['Vikings','NFL',56],
-  ['Flyers','NHL',50],['Mariners','MLB',50],['Blazers','NBA',49],['Wizards','NBA',48],['Pirates','MLB',47],
+  ['Flyers','NHL',50],['Mariners','MLB',49],['Blazers','NBA',48],['Wizards','NBA',47],['Pirates','MLB',46],
   ['Cowboys','NFL',30]
 ].sort((a,b)=>b[2]-a[2]);
 new Chart(document.getElementById('chartDrought'), {
