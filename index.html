@@ -102,7 +102,7 @@ tr:hover td{background:rgba(255,255,255,.022)}
 td.num{font-family:var(--mono);font-size:12.5px}
 .bar-cell{position:relative;min-width:110px}
 .bar-cell i{position:absolute;left:0;top:50%;height:5px;transform:translateY(-50%);background:var(--pain);
-  opacity:.55;border-radius:2px}
+  opacity:.55;border-radius:2px;max-width:calc(100% - 56px)}
 .bar-cell span{position:relative;z-index:1}
 .tag{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;
   border:1px solid var(--line);color:var(--mute);border-radius:2px;white-space:nowrap}
@@ -159,13 +159,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 #ghostTable th:nth-child(3),#ghostTable td:nth-child(3),#tgTable th:nth-child(3),#tgTable td:nth-child(3){white-space:nowrap;min-width:78px}
 #leagueTable th:nth-child(4),#leagueTable td:nth-child(4),#curseTable th:nth-child(2),#curseTable td:nth-child(2){min-width:78px}
   #worstTable th:nth-child(4),#leagueTable th:nth-child(4),#curseTable th:nth-child(2){padding-right:0}
+  ul.clean li{display:block}
 }
 section[id]{scroll-margin-top:72px}
 #worstTable th:nth-child(2),#worstTable td:nth-child(2){text-align:left}
 #worstTable td{font-variant-numeric:tabular-nums}
+#worstTable th:nth-child(3),#worstTable td:nth-child(3){white-space:nowrap}
 .scroll{max-width:100%}
 .tag{display:inline-block;margin:1px 0 1px 5px}
-@media(max-width:600px){#worstTable th:nth-child(6),#worstTable td:nth-child(6){display:none}.h520{height:360px}.h420{height:300px}.h340{height:260px}.h280{height:230px}}
+@media(max-width:600px){#worstTable th:nth-child(6),#worstTable td:nth-child(6){display:none}.h520{height:360px}.h420{height:300px}.h340{height:260px}.h280{height:230px}.bar-cell{min-width:88px}#worstTable td:nth-child(9){min-width:120px}#worstTable td:last-child{padding-right:12px}table{font-size:12px}.verdict{padding:24px 18px}.verdict .n{font-size:clamp(40px,14vw,64px)}.verdict p{font-size:14.5px}body{overflow-wrap:break-word}.wrap{padding:0 18px}.note,.lede,.dek{overflow-wrap:break-word}}
 #worstTable th:nth-child(4),#worstTable td:nth-child(4),#ghostTable th:nth-child(3),#ghostTable td:nth-child(3),#tgTable th:nth-child(3),#tgTable td:nth-child(3),#leagueTable th:nth-child(4),#leagueTable td:nth-child(4),#curseTable th:nth-child(2),#curseTable td:nth-child(2){white-space:nowrap;min-width:78px}
 #worstTable th:nth-child(5),#worstTable td:nth-child(5),#worstTable th:nth-child(8),#worstTable td:nth-child(8),#worstTable th:nth-child(10),#worstTable td:nth-child(10){white-space:nowrap}
 </style>
@@ -528,7 +530,7 @@ D.dal_worst.forEach(d=>{
     <td>${d.home?'vs':'at'} ${d.oname}</td><td class="num">${d.pf}–${d.pa}</td>
     <td class="num">${(d.peak*100).toFixed(1)}%</td><td class="num">${d.lead>0?'+'+d.lead:'—'}</td>
     <td class="num">${d.stakes.toFixed(2)}×</td>
-    <td class="num bar-cell"><i style="width:${(d.pain/mx*100).toFixed(0)}%"></i><span style="color:var(--pain2)">${d.pain}</span></td>
+    <td class="num bar-cell"><i style="width:${(d.pain/mx*72).toFixed(0)}%"></i><span style="color:var(--pain2)">${d.pain}</span></td>
     <td>${tags}</td><td class="num" style="color:var(--mute)">${d.date}</td></tr>`);
 });
 
