@@ -142,6 +142,7 @@ headline numbers.
 ## Data sources
 
 - nflverse data — https://github.com/nflverse/nfldata
+- nflverse-data — https://github.com/nflverse/nflverse-data
 - nflverse-data releases — https://github.com/nflverse/nflverse-data/releases/tag/pbp
 - games.csv — https://github.com/nflverse/nflverse-data/releases/download/pbp/games.csv
 - nflfastR — https://www.nflfastr.com/
