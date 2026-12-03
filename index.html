@@ -78,6 +78,7 @@ h3{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;c
 .lede strong{color:var(--paper);font-weight:500}
 p{margin:0 0 14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.two>div{min-width:0}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .figwrap{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.022),transparent);
   padding:22px 20px 12px;margin:30px 0}
@@ -126,9 +127,9 @@ td.num{font-family:var(--mono);font-size:12.5px}
 .verdict p{font-size:16px;color:#c2c8d0;max-width:60ch}
 
 ul.clean{list-style:none;padding:0;margin:0}
-ul.clean li{padding:13px 0;border-bottom:1px solid var(--line2);font-size:13.5px;color:#a9b0ba;display:flex;gap:12px}
+ul.clean li{padding:13px 0;border-bottom:1px solid var(--line2);font-size:13.5px;color:#a9b0ba}
 ul.clean li b{color:var(--paper);font-weight:500;min-width:0}
-ul.clean li .mk{font-family:var(--mono);color:var(--pain2);font-size:11px;padding-top:3px}
+ul.clean li .mk{font-family:var(--mono);color:var(--pain2);font-size:11px;display:inline-block;margin-right:10px}
 
 .note{font-size:12px;color:var(--mute2);line-height:1.7}
 .src{font-size:12.5px;line-height:1.75}
@@ -159,7 +160,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 #ghostTable th:nth-child(3),#ghostTable td:nth-child(3),#tgTable th:nth-child(3),#tgTable td:nth-child(3){white-space:nowrap;min-width:78px}
 #leagueTable th:nth-child(4),#leagueTable td:nth-child(4),#curseTable th:nth-child(2),#curseTable td:nth-child(2){min-width:78px}
   #worstTable th:nth-child(4),#leagueTable th:nth-child(4),#curseTable th:nth-child(2){padding-right:0}
-  ul.clean li{display:block}
 }
 section[id]{scroll-margin-top:72px}
 #worstTable th:nth-child(2),#worstTable td:nth-child(2){text-align:left}
