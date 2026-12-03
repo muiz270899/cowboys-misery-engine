@@ -548,7 +548,7 @@ new Chart(document.getElementById('chartTG'), {
     plugins:{legend:{labels:{boxWidth:8,boxHeight:8}}, tooltip:{callbacks:{label:c=>{
       const g=c.raw.o; return ` ${g.season} ${g.win?'W':'L'} ${g.pf}–${g.pa} vs ${g.oname} · peak WP ${(g.peak*100).toFixed(0)}%`;}}}},
     scales:{x:{grid:{color:LINE}, ticks:{color:MUTE, callback:v=>"'"+String(v).slice(2)}, title:{display:true,text:'season',color:'#656c75',font:{size:10}}},
-      y:{grid:{color:LINE}, ticks:{color:MUTE, callback:v=>v+'%'}, min:35, max:100, title:{display:true,text:'peak win probability reached',color:'#656c75',font:{size:10}}}}},
+      y:{grid:{color:LINE}, ticks:{color:MUTE, callback:v=>v>100?'':v+'%'}, min:35, max:103, title:{display:true,text:'peak win probability reached',color:'#656c75',font:{size:10}}}}},
   plugins:[{id:'line90', afterDraw(c){const y=c.scales.y.getPixelForValue(90), x=c.chartArea;
     c.ctx.save(); c.ctx.strokeStyle='rgba(216,181,106,.5)'; c.ctx.setLineDash([4,4]);
     c.ctx.beginPath(); c.ctx.moveTo(x.left,y); c.ctx.lineTo(x.right,y); c.ctx.stroke(); c.ctx.restore();}}]
