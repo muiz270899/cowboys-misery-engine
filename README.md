@@ -46,14 +46,14 @@ Full page in one image: [docs/screenshots/full-page.png](docs/screenshots/full-p
 | Metric | Value | Rank |
 |---|---|---|
 | Games | 435 (228–206–1) | — |
-| Total misery units | 18,284 | 18 / 32 |
-| Losses after ≥90% win prob. | 14 | 6 / 32 |
+| Total misery units | 18,095 | 18 / 32 |
+| Losses after ≥90% win prob. | 14 | 10 / 32 |
 | Playoff wins | 4 | 25 / 32 |
 | Conference title games | 0 | 29 / 32 |
 | Championship drought | 30 seasons | 16 / 32 |
 | 12+ win seasons, zero playoff wins | 4 | 1 / 32 |
 | National TV windows | 165 | 1 / 32 |
-| Composite Misery Index | −0.14 | 19 / 32 |
+| Composite Misery Index | −0.15 | 19 / 32 |
 
 ## Methodology
 
@@ -94,11 +94,30 @@ from 2023–2025 and applies that curve to every play since 2000. A 2000 game an
 2026 game are scored on the same curve.
 
 ```
-wp = 1 / (1 + exp(-(margin · a / (1 + secs/b)^c + possession · d)))
+wp = 1 / (1 + exp(-((margin · a + possession · d) / (1 + secs/b)^c)))
 ```
 
-The fitted parameters (a, b, c, d) are stored in `build/sample-output.json`
-under `wp_params`.
+with fitted parameters a = 0.4200, b = 193.4166, c = 0.4402, d = 1.0127
+(the parameters are also stored in `build/sample-output.json` under
+`wp_params`).
+
+> **Correction, 4 Dec 2026.** The originally published curve divided only
+> the margin term by the time factor — `margin · a / (1 + secs/b)^c +
+> possession · d` — leaving the possession term unscaled, so a tied team
+> holding the ball scored a flat 0.603 at every seconds-remaining value,
+> including 0.603 at the opening kickoff. The whole exponent is now
+> divided by the time factor, the four parameters were re-fitted on the
+> same 2023–2025 plays with the same procedure, and every
+> win-probability-derived figure (peaks, pain, the Composite Misery
+> Index) was recomputed. The corrected curve scores a home team
+> receiving the opening kickoff at 0.568, in line with nflfastR's own
+> opening-play home win probability over 2023–2025 (~0.56). The refit's
+> cross-entropy (0.49954) is statistically indistinguishable from the
+> old form's (0.49952) — the correction is structural, not a fit
+> improvement. Figures that do not derive from win probability
+> (records, market-implied wins, playoff exits, droughts) are unchanged.
+> The retired parameters (a = 0.3876, b = 267.6164, c = 0.4652,
+> d = 0.4177) are kept in this note only as correction history.
 
 ### Composite Misery Index (all 32 teams)
 
