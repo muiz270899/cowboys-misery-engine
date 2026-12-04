@@ -6,7 +6,7 @@
 <title>The Cowboys Misery Engine — quantifying 26 seasons of suffering</title>
 <meta name="description" content="A data-driven index of Dallas Cowboys fan suffering, 2000–2025, built on nflverse play-by-play win probability. Every loss scored by stakes, timing, rivalry and how close it was to joy.">
 <meta property="og:title" content="The Cowboys Misery Engine">
-<meta property="og:description" content="26 seasons. 435 games. 18,284 units of quantified pain. It's not the losing — it's losing like that.">
+<meta property="og:description" content="26 seasons. 435 games. 18,095 units of quantified pain. It's not the losing — it's losing like that.">
 <meta property="og:image" content="https://muiz270899.github.io/cowboys-misery-engine/docs/screenshots/hero.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏈</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -278,7 +278,7 @@ section[id]{scroll-margin-top:72px}
     </div>
     <div>
       <h3>And the rest of the division</h3>
-      <p class="note" style="margin-bottom:18px">The NFC East is where the emotional damage compounds: 162 games, and the Cowboys have lost 68 of them. The Eagles ledger alone is worth 2,701 misery units — the most expensive single ledger in the division.</p>
+      <p class="note" style="margin-bottom:18px">The NFC East is where the emotional damage compounds: 162 games, and the Cowboys have lost 68 of them. The Eagles ledger alone is worth 2,617 misery units — the most expensive single ledger in the division.</p>
       <div class="chart h280"><canvas id="chartRivals"></canvas></div>
       <div class="cap" style="margin-top:10px">Misery units conceded to each NFC East rival, 2000–2025 — Arizona included for its two seasons in the division (2000–2001).</div>
     </div>
@@ -357,7 +357,7 @@ section[id]{scroll-margin-top:72px}
     <div>
       <h3>Putting a Cowboys drought in human terms</h3>
       <p class="note">A fan who was eight years old when the Cowboys last won the Super Bowl — January 28, 1996 — is <b style="color:var(--paper)">nearly 39 years old</b> in 2026. They have watched <b style="color:var(--paper)">435 Cowboys games</b> since 2000, of which <b style="color:var(--paper)">206 were losses</b>, of which <b style="color:var(--paper)">14 were games the model had already won for them</b>. They have seen the team win <b style="color:var(--paper)">four</b> playoff games, and reach <b style="color:var(--paper)">zero</b> conference championship games.</p>
-      <p class="note">Across those 26 seasons the ledger charges them <b style="color:var(--paper)">18,284 misery units</b>, of which <b style="color:var(--paper)">3.0%</b> arrived in two January afternoons — the 2007 and 2016 divisional rounds, both at home, both one-score losses after a 13–3 regular season.</p>
+      <p class="note">Across those 26 seasons the ledger charges them <b style="color:var(--paper)">18,095 misery units</b>, of which <b style="color:var(--paper)">3.0%</b> arrived in two January afternoons — the 2007 and 2016 divisional rounds, both at home, both one-score losses after a 13–3 regular season.</p>
     </div>
   </div>
 </div></section>
@@ -367,7 +367,7 @@ section[id]{scroll-margin-top:72px}
   <h2>So: how rough, exactly?</h2>
 
   <div class="verdict">
-    <div class="n" id="v-mu">18,284</div>
+    <div class="n" id="v-mu">18,095</div>
     <div class="l">Misery units issued to Cowboys fans, 2000–2025</div>
     <p>That is <b id="v-share">3.1%</b> of all the pain issued in the NFL over the same period — from a franchise that ranks <b>18th of 32</b> in raw suffering and <b>19th of 32</b> on the composite index. The Cowboys are not a tragedy. They are a <em>subscription</em>: a modest, recurring, extremely well-lit disappointment, delivered in prime time, 165 times, with a Thanksgiving special.</p>
   </div>
@@ -408,7 +408,7 @@ section[id]{scroll-margin-top:72px}
       <ul class="src" style="padding:0;margin:0">
         <li><b>nflverse — nfldata / games.csv</b> Game results, dates, kickoff times, closing spreads, divisional flags for every NFL game 1999–2026. <a href="https://github.com/nflverse/nfldata" target="_blank" rel="noopener">github.com/nflverse/nfldata</a></li>
         <li><b>nflverse — play_by_play (2000–2026)</b> 27 seasons of play-level data; used for in-game scoring margins and win-probability states. <a href="https://github.com/nflverse/nflverse-data/releases/tag/pbp" target="_blank" rel="noopener">nflverse-data releases</a></li>
-        <li><b>nflfastR win probability model</b> The published nflfastR WP values (2023–2025 plays) are the target used to fit this app's era-consistent WP curve, so 2000 games are scored on the same scale as 2026 games. <a href="https://www.nflfastr.com/" target="_blank" rel="noopener">nflfastr.com</a></li>
+        <li><b>nflfastR win probability model</b> The published nflfastR WP values (2023–2025 plays) are the target used to fit this app's era-consistent WP curve, so 2000 games are scored on the same scale as 2026 games. <a href="https://www.nflfastr.com/" target="_blank" rel="noopener">nflfastr.com</a> The curve is wp = 1 / (1 + exp(−((margin · a + possession · d) / (1 + secs/b)^c))), fitted parameters a = 0.4200, b = 193.4166, c = 0.4402, d = 1.0127. <em>Correction, 4 Dec 2026:</em> the originally published curve divided only the margin term by the time factor and left the possession term unscaled, so a tied team holding the ball scored a flat 0.603 at every point of a game — including the opening kickoff. The whole exponent is now time-scaled, the parameters were re-fitted on the same plays, and every win-probability-derived figure on this page was recomputed; a home team receiving the opening kickoff now scores 0.568, in line with nflfastR's own opening-play average. Figures that do not derive from win probability (records, market-implied wins, exits, droughts) are unchanged.</li>
         <li><b>Wikipedia — NFL franchise post-season droughts</b> Last championship season for all 32 franchises. <a href="https://en.wikipedia.org/wiki/List_of_NFL_franchise_post-season_droughts" target="_blank" rel="noopener">article</a></li>
         <li><b>Wikipedia — NBA / NHL / MLB franchise droughts</b> Cross-sport championship droughts. <a href="https://en.wikipedia.org/wiki/List_of_NBA_franchise_post-season_droughts" target="_blank" rel="noopener">NBA</a> · <a href="https://en.wikipedia.org/wiki/List_of_NHL_franchise_post-season_droughts" target="_blank" rel="noopener">NHL</a> · <a href="https://en.wikipedia.org/wiki/List_of_Major_League_Baseball_franchise_post-season_droughts" target="_blank" rel="noopener">MLB</a></li>
       </ul>

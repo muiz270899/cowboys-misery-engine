@@ -10,10 +10,29 @@ method end to end:
      2026 for the in-progress block) from nflverse-data / nfldata.
   2. Fit the four-parameter logistic win-probability curve
 
-         wp = 1 / (1 + exp(-(margin * a / (1 + secs/b)**c + possession * d)))
+         wp = 1 / (1 + exp(-((margin * a + possession * d)
+                             / (1 + secs/b)**c)))
 
      to nflfastR's published win probability on 2023-2025 plays, then apply
      the same curve to every play since 2000.
+
+     Correction, 4 Dec 2026: the originally published curve divided only
+     the margin term by the time factor (1 + secs/b)**c and left the
+     possession term unscaled, so a tied team holding the ball scored a
+     flat 0.603 at every seconds-remaining value — including 0.603 at
+     the opening kickoff, and still 0.603 with ten seconds left in a tie
+     game, where possession is worth far more. The whole exponent is now
+     divided by the time factor and the four parameters were re-fitted
+     on the same 2023-2025 plays with the same procedure (a = 0.4200,
+     b = 193.4166, c = 0.4402, d = 1.0127). The corrected curve scores a
+     home team receiving the opening kickoff at 0.568, in line with
+     nflfastR's own opening-play home win probability over 2023-2025
+     (~0.56 — home-field advantage is already in the target), and every
+     win-probability-derived figure (peaks, pain, the Composite Misery
+     Index) was recomputed. The refit's cross-entropy (0.49954) is
+     statistically indistinguishable from the old form's (0.49952): the
+     correction is structural, not a fit improvement. Non-WP figures
+     (records, expected wins, exits, droughts) are untouched.
   3. For every game, for the losing team, charge
 
          MU = peak_win_probability * stakes * 100
@@ -57,14 +76,16 @@ against the originally published numbers):
     offensive plays (the plays where it has possession). Win probability
     is taken from the home-perspective curve: on a play, the home team's
     value is curve(home margin, secs, 1 if the home team has the ball
-    else 0) and the away team's value is its complement. This definition
-    reproduces the published peaks essentially exactly (49 of 50 sampled
-    published game peaks within 0.005), including wire-to-wire losses
-    whose peak is an opening-drive state — 0.603 for a home team that
-    receives the opening kickoff, 0.500 for an away team that does, and
-    below 0.500 for a home team whose opponent opens with the ball and
-    scores first (e.g. Green Bay's 2024 wild-card win at Dallas, peak
-    0.398). There is no 0.500 floor.
+    else 0) and the away team's value is its complement. Wire-to-wire
+    losses can peak on an opening-drive state — under the corrected
+    curve (see item 2), 0.568 for a home team that receives the opening
+    kickoff, 0.500 for an away team that does, and below 0.500 for a
+    home team whose opponent opens with the ball and scores first (e.g.
+    Green Bay's 2024 wild-card win at Dallas, Dallas peak 0.366 under
+    the corrected curve, 0.398 under the original). There is no 0.500
+    floor. Spot-check against nflfastR itself: the corrected curve's
+    peak for Dallas in the 2007 divisional loss to the Giants is 0.777,
+    against nflfastR's own 0.769 for Dallas in that game.
   * Expected wins ("False Hope Debt"): the README's original moneyline
     description could not have produced the series — games.csv carries no
     moneylines before 2006, while the expected-wins series is nonzero for
@@ -92,10 +113,13 @@ against the originally published numbers):
     has the ball else 0, target = the home team's nflfastR win
     probability — the published wp when the home team has possession,
     1 - wp when it does not), ~139k plays for 2023-2025, fitted by
-    minimizing cross-entropy. The fit reproduces the published
-    parameters closely: a and d to within ~0.002, and b/c along the
-    flat valley of the loss surface (the published curve and the fitted
-    curve differ by <0.002 at every published test point).
+    minimizing cross-entropy. The corrected functional form (item 2) was
+    fitted with this identical procedure on 4 Dec 2026, giving
+    a = 0.4200, b = 193.4166, c = 0.4402, d = 1.0127 at cross-entropy
+    0.49954; refits from three different starting points converge to the
+    same optimum. The originally published parameters (a = 0.3876,
+    b = 267.6164, c = 0.4652, d = 0.4177) belong to the retired form and
+    are kept here only as correction history.
 
 Downloads are cached under build/data/ and skipped when present.
 games.csv note: the pbp-release URL printed in early drafts of the README
@@ -255,7 +279,15 @@ def load_games():
 
 def wp_curve(margin, secs, poss, p):
     a, b, c, d = p
-    return 1.0 / (1.0 + np.exp(-(margin * a / (1.0 + secs / b) ** c + poss * d)))
+    # Corrected form (4 Dec 2026): the WHOLE exponent is divided by the
+    # time factor, so the possession term is time-scaled together with
+    # the margin term. The originally published form divided only the
+    # margin term, which left the possession bonus constant in time —
+    # a tied team holding the ball was scored 0.603 at every seconds
+    # value. The corrected curve scores that state 0.568 at the opening
+    # kickoff (home team receiving), rising as the clock runs down.
+    return 1.0 / (1.0 + np.exp(-((margin * a + poss * d)
+                                 / (1.0 + secs / b) ** c)))
 
 
 def fit_wp():
