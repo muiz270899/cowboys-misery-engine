@@ -296,10 +296,10 @@ section[id]{scroll-margin-top:72px}
     <div class="cell"><div class="lab">National windows</div><div class="big" id="e-nat">—</div><div class="sub">Ranked <span id="e-nat-rank">—</span> of 32 in the NFL. Nobody is shown more.</div></div>
   </div>
 
-  <p class="note" style="margin-top:22px">The uncomfortable finding for the "overhyped" thesis: the closing line had Dallas almost exactly right — the market priced them as an 8.9-win team and they delivered 8.8, a False Hope Debt of just four wins across 26 seasons. The suffering is not manufactured by inflated expectations in the betting market. It is manufactured by <strong>distribution</strong>: the same 8.8-win team gets 165 national windows while a 10-win team in Cincinnati gets a fraction of that. Misery per viewer, not wins per dollar.</p>
+  <p class="note" style="margin-top:22px">The uncomfortable finding for the "overhyped" thesis: the closing line had Dallas almost exactly right — the market priced them as an 8.9-win team and they delivered 8.8, a False Hope Debt of just four wins across 26 seasons. The suffering is not manufactured by inflated expectations in the betting market. It is manufactured by <strong>distribution</strong>: the same 8.8-win team gets 165 national windows while a 7.7-win team in Cincinnati gets just 69. Misery per viewer, not wins per dollar.</p>
 
   <div class="figwrap">
-    <div class="chart"><svg id="chartGap" role="img" aria-label="Bar chart of the exposure gap for all 32 NFL teams: playoff-wins rank minus national-TV rank since 2000. Dallas has the league's largest gap at plus 24, ranked 1st in national windows but 25th in playoff wins." style="width:100%;height:auto;display:block;max-width:760px;margin:0 auto"></svg></div>
+    <div class="chart"><svg id="chartGap" role="img" aria-label="Bar chart of the exposure gap for all 32 NFL teams: playoff-wins rank minus national-TV rank since 2000. Dallas has the league's largest gap at plus 24, ranked 1st in national windows but 25th in playoff wins." style="width:100%;height:auto;display:block"></svg></div>
     <div class="cap">The exposure gap: playoff-wins rank minus national-TV rank, 2000–2025. Positive means a team is shown far more than its January results repay. Dallas, in red, owns the widest gap in the league at +24 — 1st in national windows, 25th in playoff wins. Blue bars run the other way: teams that win more than they are shown.</div>
   </div>
 
@@ -472,7 +472,7 @@ document.getElementById('c-cmirank').textContent = ord(dal.CMI_rank) + ' of 32';
 /* ---------- anatomy of the worst loss ---------- */
 const w = D.dal_worst[0];
 document.getElementById('anatomyLabel').innerHTML =
-  `<b style="color:var(--paper)">${w.date} — ${w.home?'vs':'at'} ${w.oname}, ${w.type==='DIV'?'divisional round':'playoffs'}, ${w.pf}–${w.pa}.</b> Peak win probability ${(w.peak*100).toFixed(1)}% × ${w.round_mult} round × ${w.div_mult} division × ${w.win_mult} national × ${w.tg_mult} holiday × ${w.cal_mult} calendar = <b style="color:var(--pain2)">${w.pain} MU</b>, the most expensive single loss of the 26 years.`;
+  `<b style="color:var(--paper)">${w.date} — ${w.home?'vs':'at'} ${w.oname}, ${w.type==='DIV'?'divisional round':'playoffs'}, ${w.pf}–${w.pa}.</b> Peak win probability ${(w.peak*100).toFixed(1)}% × ${w.round_mult} round × ${w.div_mult} division × ${w.win_mult} national × ${w.tg_mult} holiday × ${w.cal_mult} calendar ≈ <b style="color:var(--pain2)">${w.pain} MU</b>, the most expensive single loss of the 26 years.`;
 new Chart(document.getElementById('chartAnatomy'), {
   type:'bar',
   data:{ labels:['Peak win prob','Playoff round','Division','National window','Calendar','Total'],
@@ -530,8 +530,9 @@ document.getElementById('curseOther').textContent = '3';
 const wt = document.querySelector('#worstTable tbody');
 const mx = Math.max(...D.dal_worst.map(d=>d.pain));
 D.dal_worst.forEach(d=>{
-  const tags = [d.div?'<span class="tag div">division</span>':'', d.tg?'<span class="tag tg">thanksgiving</span>':'',
-                d.type!=='REG'?'<span class="tag po">'+({WC:'wild card',DIV:'divisional',CON:'conf. champ',SB:'super bowl'}[d.type])+'</span>':'',
+  const divDiv = d.div && d.type==='DIV';
+  const tags = [d.div&&!divDiv?'<span class="tag div">division</span>':'', d.tg?'<span class="tag tg">thanksgiving</span>':'',
+                d.type!=='REG'?'<span class="tag po">'+({WC:'wild card',DIV:'divisional',CON:'conf. champ',SB:'super bowl'}[d.type])+(divDiv?' · division rival':'')+'</span>':'',
                 (d.nat&&d.type==='REG')?'<span class="tag">national</span>':''].join(' ');
   wt.insertAdjacentHTML('beforeend', `<tr><td class="num">${d.rank}</td>
     <td class="num">${d.season} · ${d.type==='REG'?'W'+d.week:d.type}</td>
