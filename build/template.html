@@ -299,8 +299,8 @@ section[id]{scroll-margin-top:72px}
   <p class="note" style="margin-top:22px">The uncomfortable finding for the "overhyped" thesis: the closing line had Dallas almost exactly right — the market priced them as an 8.9-win team and they delivered 8.8, a False Hope Debt of just four wins across 26 seasons. The suffering is not manufactured by inflated expectations in the betting market. It is manufactured by <strong>distribution</strong>: the same 8.8-win team gets 165 national windows while a 10-win team in Cincinnati gets a fraction of that. Misery per viewer, not wins per dollar.</p>
 
   <div class="figwrap">
-    <div class="chart h420"><canvas id="chartScatter"></canvas></div>
-    <div class="cap">Horizontal: national-window games since 2000. Vertical: playoff wins since 2000. Bubble size: total misery units. The Cowboys sit alone in the bottom-right quadrant — maximum exposure, minimum January return.</div>
+    <div class="chart"><svg id="chartLollipop" role="img" aria-label="Lollipop chart ranking all 32 NFL teams by playoff wins since 2000; dot size shows national-window games. Dallas sits near the bottom with 4 playoff wins and the largest dot, 165 national windows." style="width:100%;height:auto;display:block;max-width:760px;margin:0 auto"></svg></div>
+    <div class="cap">Teams ranked by playoff wins since 2000. Stem length: playoff wins. Dot size: national-window games since 2000 — the bigger the dot, the more America had to watch. Dallas, in red, sits near the bottom of the January table with the biggest dot of all: 4 playoff wins in 165 national windows.</div>
   </div>
 
   <div class="three" style="margin-top:8px">
@@ -589,20 +589,40 @@ document.getElementById('e-nat').textContent = dal.national;
 document.getElementById('e-nat-rank').textContent = '#1';
 
 const teams = Object.entries(T).map(([k,v])=>({k,name:N[k],...v}));
-new Chart(document.getElementById('chartScatter'), {
-  type:'bubble',
-  data:{datasets:[
-    {label:'NFL franchises', data:teams.filter(t=>t.k!=='DAL').map(t=>({x:t.national,y:t.playoff_wins,r:3+Math.sqrt(t.pain)/9,t})),
-     backgroundColor:'rgba(255,255,255,.16)', borderColor:'rgba(255,255,255,.22)', borderWidth:1},
-    {label:'Dallas Cowboys', data:teams.filter(t=>t.k==='DAL').map(t=>({x:t.national,y:t.playoff_wins,r:3+Math.sqrt(t.pain)/9,t})),
-     backgroundColor:'rgba(224,73,47,.75)', borderColor:PAIN2, borderWidth:1.5}]},
-  options:{responsive:true, maintainAspectRatio:false,
-    plugins:{legend:{labels:{boxWidth:8,boxHeight:8}},
-      tooltip:{callbacks:{label:c=>{const t=c.raw.t;
-        return [` ${t.name}`,`${t.national} national windows`,`${t.playoff_wins} playoff wins since 2000`,`${fmt(t.pain)} MU · CMI rank ${t.CMI_rank}`];}}}},
-    scales:{x:{grid:{color:LINE}, ticks:{color:MUTE}, title:{display:true,text:'national-window games since 2000',color:'#656c75',font:{size:10}}},
-      y:{grid:{color:LINE}, ticks:{color:MUTE}, title:{display:true,text:'playoff wins since 2000',color:'#656c75',font:{size:10}}}}}
-});
+/* League lollipop: teams ranked by playoff wins since 2000; dot size = national windows. */
+(function(){
+  const svg = document.getElementById('chartLollipop');
+  if (!svg) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const rows = teams.slice().sort((a,b)=> (b.playoff_wins - a.playoff_wins) || a.name.localeCompare(b.name));
+  const W = 760, rowH = 26, top = 34, nameX = 112, x0 = 124, x1 = 540, gridBot = 854, H = 906;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.dataset.order = rows.map(t=>t.k).join(',');
+  const X = v => x0 + (v/33) * (x1 - x0);
+  const el = (tag, attrs, text) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k,v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  [0,10,20,30].forEach(v=>{
+    svg.appendChild(el('line',{x1:X(v),x2:X(v),y1:16,y2:gridBot,stroke:LINE,'stroke-width':1}));
+    svg.appendChild(el('text',{x:X(v),y:874,'text-anchor':'middle',fill:MUTE,'font-size':10.5,'font-family':"'JetBrains Mono',monospace"}, String(v)));
+  });
+  svg.appendChild(el('text',{x:(x0+x1)/2,y:898,'text-anchor':'middle',fill:'#656c75','font-size':10.5,'letter-spacing':'.08em'}, 'PLAYOFF WINS SINCE 2000'));
+  rows.forEach((t,i)=>{
+    const cy = top + i*rowH, dal = t.k==='DAL';
+    const r = 3.5 + 8.5*Math.sqrt(t.national/165);
+    const g = el('g',{'data-team':t.k});
+    g.appendChild(el('title',{}, `${t.name} — ${Math.round(t.playoff_wins)} playoff wins since 2000 · ${Math.round(t.national)} national windows · ${fmt(t.pain)} MU`));
+    g.appendChild(el('rect',{x:0,y:cy-rowH/2,width:W,height:rowH,fill:'transparent'}));
+    g.appendChild(el('text',{x:nameX,y:cy,'text-anchor':'end','dominant-baseline':'central',fill:dal?PAIN2:'#d6dae0','font-size':13.5,'font-weight':dal?700:500}, t.name));
+    g.appendChild(el('line',{x1:x0,x2:X(t.playoff_wins),y1:cy,y2:cy,stroke:dal?PAIN:'#4a5260','stroke-width':dal?3:2,'stroke-linecap':'round'}));
+    g.appendChild(el('circle',{cx:X(t.playoff_wins),cy:cy,r:r.toFixed(2),fill:dal?PAIN:'rgba(199,204,212,.55)',stroke:dal?'#ffd9d0':'rgba(232,236,242,.7)','stroke-width':dal?1.5:.8}));
+    g.appendChild(el('text',{x:X(t.playoff_wins)+r+8,y:cy,'dominant-baseline':'central',fill:dal?PAIN2:MUTE,'font-size':12.5,'font-weight':dal?700:400}, `${Math.round(t.playoff_wins)} wins · ${Math.round(t.national)} windows`));
+    svg.appendChild(g);
+  });
+})();
 document.getElementById('g-pb').textContent = fmt1(dal.pain/dal.national);
 document.getElementById('g-pb').title = 'misery units per national window';
 document.getElementById('g-bw').textContent = fmt1(dal.national/dal.playoff_wins);
