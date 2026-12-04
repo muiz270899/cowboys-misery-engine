@@ -592,9 +592,9 @@ const teams = Object.entries(T).map(([k,v])=>({k,name:N[k],...v}));
 new Chart(document.getElementById('chartScatter'), {
   type:'bubble',
   data:{datasets:[
-    {label:'NFL franchises', data:teams.filter(t=>t.k!=='DAL').map(t=>({x:t.national,y:t.playoff_wins,r:Math.sqrt(t.pain)/1.6,t})),
+    {label:'NFL franchises', data:teams.filter(t=>t.k!=='DAL').map(t=>({x:t.national,y:t.playoff_wins,r:3+Math.sqrt(t.pain)/9,t})),
      backgroundColor:'rgba(255,255,255,.16)', borderColor:'rgba(255,255,255,.22)', borderWidth:1},
-    {label:'Dallas Cowboys', data:teams.filter(t=>t.k==='DAL').map(t=>({x:t.national,y:t.playoff_wins,r:Math.sqrt(t.pain)/1.6,t})),
+    {label:'Dallas Cowboys', data:teams.filter(t=>t.k==='DAL').map(t=>({x:t.national,y:t.playoff_wins,r:3+Math.sqrt(t.pain)/9,t})),
      backgroundColor:'rgba(224,73,47,.75)', borderColor:PAIN2, borderWidth:1.5}]},
   options:{responsive:true, maintainAspectRatio:false,
     plugins:{legend:{labels:{boxWidth:8,boxHeight:8}},
