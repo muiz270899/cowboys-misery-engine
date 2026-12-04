@@ -65,21 +65,22 @@ against the originally published numbers):
     below 0.500 for a home team whose opponent opens with the ball and
     scores first (e.g. Green Bay's 2024 wild-card win at Dallas, peak
     0.398). There is no 0.500 floor.
-  * Expected wins ("False Hope Debt"): the README describes moneyline
-    implied wins, but games.csv carries no moneylines before 2006 while
-    the published expected-wins series is nonzero for 2000-2005, and the
-    published series is reproduced to within ~0.05 wins per season by the
-    closing *spread*:  exp_w = sum over games of Phi(s / 13.45), where
-    s = -spread_line at home, +spread_line on the road, and Phi is the
-    normal CDF (13.45 is the standard NFL spread-to-probability sigma).
-    Caveat, documented for honesty: nflverse's spread_line is positive
-    when the *home* team is favored, so reading it with the betting-board
-    sign convention (favorite negative) — as the original build evidently
-    did — yields the mirror image of the market's true expectation. The
-    published total (Dallas 203 implied wins vs 228 actual) is reproduced
-    as published; the mirror-image caveat is recorded here and in the
-    build report rather than silently "fixed", because the goal of this
-    reconstruction is to reproduce the published app.
+  * Expected wins ("False Hope Debt"): the README's original moneyline
+    description could not have produced the series — games.csv carries no
+    moneylines before 2006, while the expected-wins series is nonzero for
+    2000-2005. Expected wins come from the closing *spread*:
+    exp_w = sum over games of Phi(s / 13.45), where Phi is the normal CDF
+    (13.45 is the standard NFL spread-to-probability sigma) and s is the
+    spread from the team's point of view. Correction, 4 Dec 2026: the sign
+    now follows the nflverse convention — spread_line is positive when the
+    *home* team is favored, so exp_home = Phi(+spread_line / 13.45) and
+    exp_away = Phi(-spread_line / 13.45). The originally published series
+    read spread_line with the betting-board sign convention (favorite
+    negative), which yields the mirror image of the market's true
+    expectation (Phi(-x) = 1 - Phi(x) per game). With the corrected sign,
+    Dallas's implied wins total 232.0 against 228 actual wins, the False
+    Hope Debt is +4.0, and the CMI values that depend on the gap were
+    recomputed for all 32 teams (Dallas CMI -0.140, rank 19).
   * Title drought: seasons since the franchise's last league championship
     (NFL / AFL / Super Bowl) as of the 2025 season, from Wikipedia's
     "List of NFL franchise post-season droughts" (cited in the README).
@@ -130,8 +131,8 @@ CURRENT_SEASON = 2026
 
 PBP_URL = "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{}.parquet"
 GAMES_URLS = [
-    "https://github.com/nflverse/nflverse-data/releases/download/pbp/games.csv",
     "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+    "https://github.com/nflverse/nflverse-data/releases/download/pbp/games.csv",
 ]
 
 ROUND_MULT = {"REG": 1.0, "WC": 1.6, "DIV": 2.2, "CON": 3.2, "SB": 4.5}
@@ -205,7 +206,7 @@ def fetch_inputs():
                 download(url, games_path)
                 last = None
                 break
-            except Exception as e:  # first URL 404s; fall through to nfldata
+            except Exception as e:  # release URL 404s; fall through to it
                 last = e
                 if os.path.exists(games_path):
                     os.remove(games_path)
@@ -243,9 +244,12 @@ def load_games():
     g["stakes"] = (g.round_mult * g.div_mult * g.win_mult
                    * g.tg_mult * g.cal_mult)
     # Expected wins from the closing spread (see module docstring):
-    # s = -spread_line for the home team, +spread_line for the away team.
-    g["exp_home"] = norm.cdf(-g.spread_line / SPREAD_SIGMA)
-    g["exp_away"] = norm.cdf(g.spread_line / SPREAD_SIGMA)
+    # spread_line is positive when the home team is favored (nflverse
+    # convention), so the home team gets Phi(+spread_line / sigma) and
+    # the away team Phi(-spread_line / sigma). Sign corrected 4 Dec 2026;
+    # the original build used the mirror-image (betting-board) reading.
+    g["exp_home"] = norm.cdf(g.spread_line / SPREAD_SIGMA)
+    g["exp_away"] = norm.cdf(-g.spread_line / SPREAD_SIGMA)
     return g
 
 
