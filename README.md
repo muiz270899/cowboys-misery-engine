@@ -53,7 +53,7 @@ Full page in one image: [docs/screenshots/full-page.png](docs/screenshots/full-p
 | Championship drought | 30 seasons | 16 / 32 |
 | 12+ win seasons, zero playoff wins | 4 | 1 / 32 |
 | National TV windows | 165 | 1 / 32 |
-| Composite Misery Index | −0.28 | 22 / 32 |
+| Composite Misery Index | −0.14 | 19 / 32 |
 
 ## Methodology
 
@@ -89,8 +89,8 @@ actual wins), **Late-Game Liquidation** (losses after reaching 90%+), the
 ### Win probability model
 
 nflfastR's published win probability doesn't extend back to 2000, so the build
-fits its own four-parameter logistic curve to ~300k nflfastR plays from
-2023–2025 and applies that curve to every play since 2000. A 2000 game and a
+fits its own four-parameter logistic curve to 138,981 nflfastR plays (~139k)
+from 2023–2025 and applies that curve to every play since 2000. A 2000 game and a
 2026 game are scored on the same curve.
 
 ```
@@ -109,16 +109,20 @@ CMI = 0.32 · z(pain) + 0.20 · z(false hope debt) + 0.20 · z(playoff exits)
 
 where z is the population z-score for each component. The components are:
 pain — the total misery units (the sum of all losses, weighted by the stakes
-multipliers); false hope debt — 100 × (expected wins − actual wins); playoff
-exits — the count of playoff losses where the team won its division or
-finished with a record of 12–4 or better; title drought — the number of
-seasons since the team's last championship; losses — the total number of
-losses.
+multipliers); false hope debt — expected wins − actual wins; playoff
+exits — exit points scored per playoff loss (wild card 10, divisional 20,
+conference 30, Super Bowl 40), summed over all playoff losses; title drought
+— the number of seasons since the team's last championship; losses — the
+total number of losses.
 
-Expected wins are derived from the closing lines of each game, using the
-moneyline odds to estimate the implied probability of winning. The odds are
-converted to implied win probabilities using the standard formula for American
-odds (e.g., a -110 favorite implies a 52.4% chance of winning).
+Expected wins are derived from the closing spread of each game. Each game's
+spread is converted to an implied win probability with the normal CDF,
+Φ(s / 13.45), where s is the spread from the team's point of view and 13.45
+is the standard NFL spread-to-probability sigma. In nflverse's games.csv,
+spread_line is positive when the home team is favored, so the home team's
+probability is Φ(+spread_line / 13.45) and the away team's is
+Φ(−spread_line / 13.45). (games.csv carries no moneyline odds before 2006,
+so moneyline-implied wins could not be computed for 2000–2005 in any case.)
 
 Games are counted from 2000 to 2025, including regular-season and playoff
 games. The 2026 season is included in the data but is not used for the
@@ -130,8 +134,8 @@ headline numbers.
    (`play_by_play_2000.parquet` … `play_by_play_2025.parquet`) from
    nflverse-data.
 2. Rebuild the win-probability model: `build/compute.py` fits a
-   four-parameter logistic curve to the 2023–2025 play-by-play data (about
-   300,000 plays) and applies it to every play since 2000.
+   four-parameter logistic curve to the 2023–2025 play-by-play data (138,981
+   plays, about 139,000) and applies it to every play since 2000.
 3. Compute the ledger: for every team-season, for every loss, take the peak
    win probability (WP) in that game and multiply by the stakes multipliers.
 4. Compute the Composite Misery Index (CMI) for all 32 teams, using the same
@@ -144,7 +148,7 @@ headline numbers.
 - nflverse data — https://github.com/nflverse/nfldata
 - nflverse-data — https://github.com/nflverse/nflverse-data
 - nflverse-data releases — https://github.com/nflverse/nflverse-data/releases/tag/pbp
-- games.csv — https://github.com/nflverse/nflverse-data/releases/download/pbp/games.csv
+- games.csv — https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
 - nflfastR — https://www.nflfastr.com/
 - https://en.wikipedia.org/wiki/List_of_NFL_franchise_post-season_droughts
 - https://en.wikipedia.org/wiki/List_of_NBA_franchise_post-season_droughts
